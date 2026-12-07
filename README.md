@@ -2,8 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: AV2 v1.0.0](https://img.shields.io/badge/Standard-AOMedia%20AV2%20v1.0.0-brightgreen.svg)](https://av2.aomedia.org/v1.0.0/)
-[![Bit-Exact: x86 / ARM64 / CUDA](https://img.shields.io/badge/Bit--Exact%20MD5-x86--64%20%7C%20ARM64%20%7C%20CUDA-orange.svg)](#cross-platform-bit-exactness--sb256-tiling)
-[![IEEE TCSVT](https://img.shields.io/badge/Target%20Venue-IEEE%20TCSVT-00629B.svg)](#citation)
+[![Bit-Exact: x86 / ARM64 / CUDA](https://img.shields.io/badge/Bit--Exact%20MD5-x86--64%20%7C%20ARM64%20%7C%20CUDA-orange.svg)](#3-cross-platform-bit-exactness--sb256-tiling)
+[![Status: Under Review](https://img.shields.io/badge/Manuscript-Under%20Review%20(IEEE%20TCSVT)-yellow.svg)](#publication-status--preprint)
 
 Official open-source implementation, pretrained bit-exact `.av2rep` quantized weights, and standalone zero-float C++17 / CUDA integer inference engines for:
 
@@ -11,6 +11,12 @@ Official open-source implementation, pretrained bit-exact `.av2rep` quantized we
 > **Xiaofei Zhao**, *Member, IEEE* (Corresponding Author, ORCID: [0000-0003-0772-8240](https://orcid.org/0000-0003-0772-8240), `xifizhao@gmail.com`)  
 > School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology, Lanzhou 730060, China  
 > School of Automation and Electrical Engineering, Lanzhou Jiaotong University, Lanzhou 730070, China
+
+### Publication Status & Preprint
+
+> **Notice:** The accompanying manuscript is currently **under peer review** at *IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)* and has **not yet been formally published**.  
+> - **Preprint / DOI:** Pending arXiv posting / IEEE Xplore indexing (the permanent arXiv ID and IEEE DOI will be linked here immediately upon availability).  
+> - **Code & Artifact Release:** [`v1.0.0`](https://github.com/xifezhao/AV2-SA-RepNet/releases/tag/v1.0.0) (archived with SHA-256 integrity manifests in [`weights/SHA256SUMS.txt`](weights/SHA256SUMS.txt)).
 
 ---
 
@@ -33,6 +39,24 @@ All four deployed hybrid $\text{W8A8}/\text{A16}$ quantized models (`.av2rep`, t
 | **`Tier-UL-S`** | $(32, 4)$ | $4,688.0$ | $24.4\text{K}$ | [`weights/Tier-UL-S/Tier-UL-S.av2rep`](weights/Tier-UL-S/Tier-UL-S.av2rep) (29 KB) | $100.0\text{ kB}$ | $106.8\text{ kB}$ |
 | **`Tier-BAL-S`** | $(48, 7)$ | $14,844.0$ | $67.6\text{K}$ | [`weights/Tier-BAL-S/Tier-BAL-S.av2rep`](weights/Tier-BAL-S/Tier-BAL-S.av2rep) (78 KB) | $236.8\text{ kB}$ | $243.9\text{ kB}$ |
 | **`Tier-HQ-S`** | $(64, 6)$ | $21,840.0$ | $97.0\text{K}$ | [`weights/Tier-HQ-S/Tier-HQ-S.av2rep`](weights/Tier-HQ-S/Tier-HQ-S.av2rep) (109 KB) | $271.0\text{ kB}$ | $278.0\text{ kB}$ |
+
+### Artifact Download Integrity (`SHA-256`)
+
+To verify the cryptographic integrity of all downloaded `.av2rep` weights, Theorem 1 margin certificates, and empirical result JSONs (distinct from the **MD5** checksum used below to verify cross-platform decoded 10-bit YUV bit-exactness), run:
+
+```bash
+# Linux
+sha256sum -c weights/SHA256SUMS.txt
+# macOS
+shasum -a 256 -c weights/SHA256SUMS.txt
+```
+
+| Weight Artifact | SHA-256 Digest |
+| :--- | :--- |
+| `weights/Tier-Micro-S/Tier-Micro-S.av2rep` | `a43472973b734e82156aa2cd1272bc5c10c9291d77da11026c89d92668551d4d` |
+| `weights/Tier-UL-S/Tier-UL-S.av2rep` | `af03e77d9432dd0e4f0b0fc69baeb0dc19e26400322bd9c413877cb10f2733d9` |
+| `weights/Tier-BAL-S/Tier-BAL-S.av2rep` | `be0239fd72dea160a1bc013a21ef086e3512cbe4ec3317afffb972fea1a356d1` |
+| `weights/Tier-HQ-S/Tier-HQ-S.av2rep` | `6a1dee99cd8e2d6b1c7c1c87d0ead897550b63fa67db4dbe3786e342b19645aa` |
 
 ---
 
@@ -105,10 +129,31 @@ cmake --build cpp_engine/build -j
   --tile_size 256 --halo 20 --out_yuv output_sb256.yuv
 ```
 
-### 3. Reproducing Training & AOM-CTC v9.0 Evaluation
+### 3. Reproducing Training, Pinned Dependencies & Dataset Licenses
 
-- **Build AVM v1.0.0 anchor** (`-DCONFIG_ZERO_OFFSET_BITUPSHIFT=1`): `bash scripts/build_avm_v1.sh`
-- **Prepare open-license dataset / BVI-DVC**: `python3 scripts/prepare_public_datasets.py` or `python3 scripts/prepare_bvidvc_corpus.py`
+#### Pinned Reference Software Versions
+
+To prevent anchor drift across upstream updates, build scripts pin exact release tags (and support explicit commit-hash pinning via `AVM_COMMIT` / `VMAF_GIT_REF`):
+
+| Dependency | Pinned Version / Tag | Mandatory Build / Config Flags | Script |
+| :--- | :--- | :--- | :--- |
+| **AOMedia AVM** | `research-v1.0.0` (overrideable via `AVM_COMMIT`) | `-DCMAKE_BUILD_TYPE=Release -DCONFIG_ZERO_OFFSET_BITUPSHIFT=1` | [`scripts/build_avm_v1.sh`](scripts/build_avm_v1.sh) |
+| **Netflix `libvmaf`** | `v3.2.0` (`aom_ctc` v7.0 preset) | `vmaf_v0.6.1.json`, `vmaf_v0.6.1neg.json`, `float_ssim`, `ciede`, `cambi` | [`scripts/colab/gpu_prep.py`](scripts/colab/gpu_prep.py) |
+| **C++ / CUDA Engine** | CMake ≥ 3.16, C++17 | `-DBUILD_CUDA_REF=ON` (optional CUDA Toolkit) | [`cpp_engine/CMakeLists.txt`](cpp_engine/CMakeLists.txt) |
+
+#### Dataset Licenses & Usage Compliance
+
+| Dataset / Source | License | Role in This Repository |
+| :--- | :--- | :--- |
+| **Xiph.org Derf's Test Media Collection** (`media.xiph.org`) | Publicly redistributable open test media (BSD-like / CC per-clip terms; verify individual sequence terms on Xiph.org) | Used for natural-video training & evaluation (Classes A1–A5) of all distributed `.av2rep` weights (`scripts/prepare_public_datasets.py`) |
+| **Synthetic Screen Content & Animation** (`Class B1/B2`) | **MIT License** (programmatically generated by this repo) | Used for screen-content / synthetic training & evaluation (`scripts/prepare_public_datasets.py`) |
+| **BVI-DVC** (University of Bristol, optional) | **CC BY-NC-SA 4.0 (Non-Commercial, ShareAlike)** | **Not** used to train the distributed MIT-licensed `.av2rep` weights. Optional pipeline support (`scripts/prepare_bvidvc_corpus.py`) is provided for academic non-commercial research only; users opting into BVI-DVC must strictly comply with CC BY-NC-SA 4.0. |
+
+#### Reproduction Commands
+
+- **Build pinned AVM v1.0.0 anchor**: `bash scripts/build_avm_v1.sh` (or `AVM_COMMIT=<sha> bash scripts/build_avm_v1.sh`)
+- **Prepare open-license Xiph + synthetic corpus**: `python3 scripts/prepare_public_datasets.py`
+- **Optional non-commercial BVI-DVC pipeline (CC BY-NC-SA 4.0)**: `python3 scripts/prepare_bvidvc_corpus.py`
 - **Three-stage training (Stage 1–2 FP32 + Fold + Stage 3 Hybrid QAT)**: `python3 scripts/colab/train_tiers_full.py`
 - **Full AOM-CTC v9.0 + `libvmaf v3.2.0` evaluation**: `python3 scripts/colab/full_eval.py`
 - **Same-anchor external baselines (`NAFNet-Light`, `VVC-LOP-Style`) & Perceptual RDO Gate**: see [`scripts/colab/run_baselines_and_perc_gate.py`](scripts/colab/run_baselines_and_perc_gate.py), [`scripts/colab/run_perc_gate_only.py`](scripts/colab/run_perc_gate_only.py), and [`notebooks/av2_baselines_and_perc_gate.ipynb`](notebooks/av2_baselines_and_perc_gate.ipynb).
@@ -135,15 +180,15 @@ AV2-SA-RepNet/
 
 ## Citation
 
-If you find this repository or our bit-exact fixed-point neural post-filtering framework helpful in your research, please cite:
+The accompanying manuscript is currently **under peer review** at *IEEE Transactions on Circuits and Systems for Video Technology* (not yet published). Please cite this software release as follows until the formal IEEE DOI / arXiv preprint ID is assigned (we will update this BibTeX entry immediately upon publication):
 
 ```bibtex
-@article{zhao2026av2sarepnet,
-  author  = {Xiaofei Zhao},
-  title   = {Syntax-Aware Re-Parameterized Neural Post-Filtering for {AV2}: Algorithm Design and Bit-Exact Implementation Considerations},
-  journal = {IEEE Transactions on Circuits and Systems for Video Technology},
-  year    = {2026},
-  note    = {Submitted; code and quantized weights available at \url{https://github.com/xifezhao/AV2-SA-RepNet}}
+@misc{zhao2026av2sarepnet,
+  author       = {Xiaofei Zhao},
+  title        = {Syntax-Aware Re-Parameterized Neural Post-Filtering for {AV2}: Algorithm Design and Bit-Exact Implementation Considerations},
+  year         = {2026},
+  howpublished = {Manuscript under peer review at IEEE Transactions on Circuits and Systems for Video Technology; software and quantized weights v1.0.0 available at \url{https://github.com/xifezhao/AV2-SA-RepNet}},
+  note         = {Unpublished manuscript under review}
 }
 ```
 

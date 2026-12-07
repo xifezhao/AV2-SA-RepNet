@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "AV2-SA-RepNet: Syntax-Aware Re-Parameterized Neural Post-Filtering for AV2"
-message: "If you use this software or the pretrained .av2rep weights, please cite this work."
+message: "If you use this software or the pretrained .av2rep weights, please cite this repository (and update to the formal IEEE DOI upon publication)."
 type: software
 authors:
   - family-names: Zhao
@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0000-0003-0772-8240"
     affiliation: "School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology; School of Automation and Electrical Engineering, Lanzhou Jiaotong University"
 repository-code: "https://github.com/xifezhao/AV2-SA-RepNet"
+url: "https://github.com/xifezhao/AV2-SA-RepNet/releases/tag/v1.0.0"
 license: MIT
 keywords:
   - AV2 video coding
@@ -19,3 +20,13 @@ keywords:
   - hardware-friendly video restoration
 version: "1.0.0"
 date-released: "2026-12-07"
+preferred-citation:
+  type: unpublished
+  title: "Syntax-Aware Re-Parameterized Neural Post-Filtering for AV2: Algorithm Design and Bit-Exact Implementation Considerations"
+  authors:
+    - family-names: Zhao
+      given-names: Xiaofei
+      orcid: "https://orcid.org/0000-0003-0772-8240"
+  year: 2026
+  notes: "Manuscript under peer review at IEEE Transactions on Circuits and Systems for Video Technology (not yet published; arXiv preprint / IEEE DOI will be added upon posting/acceptance)."
+  url: "https://github.com/xifezhao/AV2-SA-RepNet"

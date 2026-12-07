@@ -38,9 +38,14 @@ print(f"=== L4 GPU Prep ({ncpu} CPU cores) ===", flush=True)
 run_stream("nvidia-smi --query-gpu=name,memory.total --format=csv")
 run_stream("apt-get update -qq && apt-get install -y -qq nasm ninja-build meson")
 
-# 1. Build avmdec ONLY (no encoder needed -> super fast!)
+# 1. Build avmdec ONLY (pinned tag/commit for reproducibility)
+AVM_GIT_REF = os.environ.get("AVM_GIT_REF", "research-v1.0.0")
 if not os.path.exists("/content/avm/.git"):
-    run_stream("git clone --depth 1 https://gitlab.com/AOMediaCodec/avm.git /content/avm")
+    run_stream(
+        f"git clone --depth 1 --branch {AVM_GIT_REF} https://gitlab.com/AOMediaCodec/avm.git /content/avm "
+        f"|| git clone --depth 1 https://gitlab.com/AOMediaCodec/avm.git /content/avm"
+    )
+run_stream("git -C /content/avm rev-parse HEAD")
 if not os.path.exists("/content/avm_build/avmdec"):
     run_stream(
         "cmake -S /content/avm -B /content/avm_build -G Ninja "
@@ -49,10 +54,12 @@ if not os.path.exists("/content/avm_build/avmdec"):
     )
     run_stream(f"cmake --build /content/avm_build --target avmdec -j{ncpu}")
 
-# 2. Build libvmaf CLI
+# 2. Build libvmaf CLI (pinned to v3.2.0 matching paper evaluation)
+VMAF_GIT_REF = os.environ.get("VMAF_GIT_REF", "v3.2.0")
 if not os.path.exists("/content/vmaf/libvmaf/build/tools/vmaf"):
     if not os.path.exists("/content/vmaf/.git"):
-        run_stream("git clone --depth 1 https://github.com/Netflix/vmaf.git /content/vmaf")
+        run_stream(f"git clone --depth 1 --branch {VMAF_GIT_REF} https://github.com/Netflix/vmaf.git /content/vmaf")
+    run_stream("git -C /content/vmaf rev-parse HEAD")
     run_stream("meson setup /content/vmaf/libvmaf/build /content/vmaf/libvmaf --buildtype release -Denable_tests=false -Denable_docs=false")
     run_stream(f"ninja -C /content/vmaf/libvmaf/build -j{ncpu}")
 
