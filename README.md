@@ -8,13 +8,13 @@
 Official open-source implementation, pretrained bit-exact `.av2rep` quantized weights, and standalone zero-float C++17 / CUDA integer inference engines for:
 
 > **Syntax-Aware Re-Parameterized Neural Post-Filtering for AV2: Algorithm Design and Bit-Exact Implementation Considerations**  
-> **Xiaofei Zhao**, *Member, IEEE* (Corresponding Author, ORCID: [0000-0003-0772-8240](https://orcid.org/0000-0003-0772-8240), `xifizhao@gmail.com`)  
-> School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology, Lanzhou 730060, China  
+> **Xiaofei Zhao**, *Member, IEEE* (IEEE Circuits and Systems Society Member; Corresponding Author; ORCID: [0000-0003-0772-8240](https://orcid.org/0000-0003-0772-8240); `xifizhao@gmail.com`), and **Yunqi Su** (`suyunqi@lzpuvt.edu.cn`)  
+> School of Artificial Intelligence and Information Engineering, Lanzhou Petrochemical University of Vocational Technology, Lanzhou 730060, China  
 > School of Automation and Electrical Engineering, Lanzhou Jiaotong University, Lanzhou 730070, China
 
 ### Publication Status & Preprint
 
-> **Notice:** The accompanying manuscript is currently **under peer review** at *IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)* and has **not yet been formally published**.  
+> **Notice:** The accompanying manuscript is currently **under peer review** for the *Special Section on the AV2 Video Coding Standard* in *IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)* and has **not yet been formally published**.  
 > - **Preprint / DOI:** Pending arXiv posting / IEEE Xplore indexing (the permanent arXiv ID and IEEE DOI will be linked here immediately upon availability).  
 > - **Code & Artifact Release:** [`v1.0.0`](https://github.com/xifezhao/AV2-SA-RepNet/releases/tag/v1.0.0) (archived with SHA-256 integrity manifests in [`weights/SHA256SUMS.txt`](weights/SHA256SUMS.txt)).
 
@@ -184,10 +184,10 @@ The accompanying manuscript is currently **under peer review** at *IEEE Transact
 
 ```bibtex
 @misc{zhao2026av2sarepnet,
-  author       = {Xiaofei Zhao},
+  author       = {Xiaofei Zhao and Yunqi Su},
   title        = {Syntax-Aware Re-Parameterized Neural Post-Filtering for {AV2}: Algorithm Design and Bit-Exact Implementation Considerations},
   year         = {2026},
-  howpublished = {Manuscript under peer review at IEEE Transactions on Circuits and Systems for Video Technology; software and quantized weights v1.0.0 available at \url{https://github.com/xifezhao/AV2-SA-RepNet}},
+  howpublished = {Manuscript under peer review for the Special Section on the AV2 Video Coding Standard, IEEE Transactions on Circuits and Systems for Video Technology; software and quantized weights v1.0.0 available at \url{https://github.com/xifezhao/AV2-SA-RepNet}},
   note         = {Unpublished manuscript under review}
 }
 ```

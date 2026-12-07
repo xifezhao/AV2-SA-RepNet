@@ -7,7 +7,11 @@ authors:
     given-names: Xiaofei
     email: xifizhao@gmail.com
     orcid: "https://orcid.org/0000-0003-0772-8240"
-    affiliation: "School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology; School of Automation and Electrical Engineering, Lanzhou Jiaotong University"
+    affiliation: "School of Artificial Intelligence and Information Engineering, Lanzhou Petrochemical University of Vocational Technology; School of Automation and Electrical Engineering, Lanzhou Jiaotong University"
+  - family-names: Su
+    given-names: Yunqi
+    email: suyunqi@lzpuvt.edu.cn
+    affiliation: "School of Artificial Intelligence and Information Engineering, Lanzhou Petrochemical University of Vocational Technology"
 repository-code: "https://github.com/xifezhao/AV2-SA-RepNet"
 url: "https://github.com/xifezhao/AV2-SA-RepNet/releases/tag/v1.0.0"
 license: MIT
@@ -27,6 +31,8 @@ preferred-citation:
     - family-names: Zhao
       given-names: Xiaofei
       orcid: "https://orcid.org/0000-0003-0772-8240"
+    - family-names: Su
+      given-names: Yunqi
   year: 2026
-  notes: "Manuscript under peer review at IEEE Transactions on Circuits and Systems for Video Technology (not yet published; arXiv preprint / IEEE DOI will be added upon posting/acceptance)."
+  notes: "Manuscript under peer review for the Special Section on the AV2 Video Coding Standard, IEEE Transactions on Circuits and Systems for Video Technology (not yet published; arXiv preprint / IEEE DOI will be added upon posting/acceptance)."
   url: "https://github.com/xifezhao/AV2-SA-RepNet"
