@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "av2-sa-repnet"
+version = "1.0.0"
+description = "Syntax-Aware Re-Parameterized Neural Post-Filtering for AV2: Algorithm Design and Bit-Exact Implementation Considerations"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0.0",
+    "matplotlib>=3.8.0",
+    "tqdm>=4.66.0",
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["av2_repnet*"]

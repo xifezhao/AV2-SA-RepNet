@@ -1,0 +1,131 @@
+# ==============================================================================
+# AV2-SA-RepNet — IEEE TCSVT Camera-Ready Full Training Configuration
+# Matches Section V-A (BVI-DVC 200 natural + 20 screen-content 10-bit 4:2:0)
+# + Strict Per-Plane & RDO-Aware Frame-Level Dyadic Gating (eta_t in {0, 1})
+# ==============================================================================
+
+experiment:
+  name: "av2_sa_repnet_tcsvt_full"
+  seed: 20260501
+  bit_depth: 10
+  output_root: "./runs_tcsvt_full"
+  checkpoint_every_steps: 5000
+  val_every_steps: 2500
+
+corpus:
+  # Primary corpus (Section V-A): BVI-DVC (200 natural 10-bit 4:2:0, 270p-2160p)
+  # + 20 non-overlapping 10-bit 4:2:0 screen-content sequences.
+  # Zero sequence-level overlap with AOM-CTC v9.0 test set is strictly enforced.
+  natural_source: "BVI-DVC (200 sequences, 10-bit 4:2:0)"
+  screen_source: "ScreenContent-20 (20 non-overlapping desktop/code/UI clips)"
+  manifest_path: "./datasets_tcsvt_full/train_manifest_full.json"
+  val_manifest_path: "./datasets_tcsvt_full/val_manifest_full.json"
+  encoding:
+    avm_version: "v1.0.0"
+    build_flags: "-DCONFIG_ZERO_OFFSET_BITUPSHIFT=1"
+    modes:
+      AI: [85, 110, 135, 160, 185, 210]
+      RA: [110, 135, 160, 185, 210, 235]
+    stage1_cpu_used: 4
+    stage23_cpu0_mix_ratio: 0.15
+    frames_per_clip_train: 16          # 16 evenly sampled frames per encoded clip
+    ra_sampling_weight: 0.65           # Up-weight RA inter-frames (primary CTC metric)
+    scc_sampling_weight: 0.15          # Ensure sharp text/UI preservation on Class B2
+
+data_loader:
+  patch_size: 256                      # Aligned to 4x4 MI grid (64x64 syntax patch)
+  batch_size: 32
+  grad_accum_steps: 1                  # Set to 2 with batch_size=16 on 16GB GPUs
+  num_workers: 4
+  lru_frame_cache_size: 512            # Bounded host RAM (~8-12 GB) for 200+ seqs
+  augment_hflip: true
+  augment_vflip: true
+  augment_rot90_with_bsize_lut: true   # Updates AV2_BSIZE_DIMS transpose LUT
+
+loss:
+  # Stage 1: Pixel + Edge Fidelity (4:1:1 APSNR weights)
+  w_mse: 100.0
+  w_charbonnier: 0.10
+  charbonnier_eps: 1.0e-3
+  w_sobel_norm: 0.02                   # Normalized Sobel (/8.0)
+  # Stage 2: + Constrained Perceptual Alignment (without over-sharpening)
+  w_ms_ssim_stage2: 0.02
+  # Stage 3: + P99.9 SimpleGate Range Regularization + Post-Step L1 Theorem 1 Projection
+  w_p999_gate_stage3: 0.10
+
+# Tier-Scaled Full Convergence Schedules (guarantees strictly monotonic Pareto frontier!)
+# Deeper tiers (Tier-BAL-S, Tier-HQ-S) receive proportionally longer schedules,
+# slightly lower peak LR, longer warmup, and EMA (decay=0.999) for smooth convergence.
+tiers:
+  Tier-Micro-S:
+    k1_steps: 40000
+    k2_steps: 55000
+    k3_steps: 65000
+    lr_s1_start: 1.0e-3
+    lr_s1_end: 1.0e-4
+    lr_s2_start: 2.0e-4
+    lr_s2_end: 2.0e-5
+    lr_s3_start: 5.0e-5
+    lr_s3_end: 1.0e-6
+    warmup_steps: 500
+    ema_decay: 0.999
+    est_hours_l4: 2.5
+    est_hours_a100: 1.2
+
+  Tier-UL-S:
+    k1_steps: 45000
+    k2_steps: 60000
+    k3_steps: 70000
+    lr_s1_start: 1.0e-3
+    lr_s1_end: 1.0e-4
+    lr_s2_start: 2.0e-4
+    lr_s2_end: 2.0e-5
+    lr_s3_start: 5.0e-5
+    lr_s3_end: 1.0e-6
+    warmup_steps: 500
+    ema_decay: 0.999
+    est_hours_l4: 3.5
+    est_hours_a100: 1.6
+
+  Tier-BAL-S:
+    k1_steps: 60000
+    k2_steps: 80000
+    k3_steps: 95000
+    lr_s1_start: 8.0e-4
+    lr_s1_end: 8.0e-5
+    lr_s2_start: 1.5e-4
+    lr_s2_end: 1.5e-5
+    lr_s3_start: 4.0e-5
+    lr_s3_end: 1.0e-6
+    warmup_steps: 1000
+    ema_decay: 0.999
+    est_hours_l4: 7.5
+    est_hours_a100: 3.2
+
+  Tier-HQ-S:
+    k1_steps: 80000
+    k2_steps: 105000
+    k3_steps: 120000
+    lr_s1_start: 6.0e-4
+    lr_s1_end: 6.0e-5
+    lr_s2_start: 1.2e-4
+    lr_s2_end: 1.2e-5
+    lr_s3_start: 3.0e-5
+    lr_s3_end: 1.0e-6
+    warmup_steps: 1500
+    ema_decay: 0.9995
+    est_hours_l4: 11.5
+    est_hours_a100: 4.8
+
+quantization:
+  regime: "hybrid"                     # INT8 weights/DW-act + INT16 skip/gate/head
+  p999_calib_batches: 64               # 64 x 8 = 512 diverse patches (AI+RA+SCC)
+  stage3_disable_tf32: true            # Strict FP32 QAT
+  enforce_theorem1_l1_projection: true # Guarantees |acc| < 2^30.32 < 2^31 - 1
+
+strict_dyadic_gating:
+  enabled: true
+  strict_per_plane_non_degradation: true   # Zero out k_c if plane MSE does not decrease
+  rdo_aware_eta_gate: true                 # eta_t=1 iff delta_D > lambda_QP * 16 bits
+  sequence_level_zero_byte_bypass: true    # 0 metadata bytes when all frames eta_t=0
+  active_frame_metadata_bytes: 2

@@ -1,0 +1,43 @@
+# Controlled Architectural & Syntax Ablation Suite (Table VI, Section V-C)
+baseline_tier: Tier-BAL-S
+eval_classes: ["A3", "A4", "B2"]
+eval_configs: ["RA", "AI"]
+
+variants:
+  - name: Baseline
+    group: Baseline
+    description: "Proposed Tier-BAL-S (Native U2, 16-ch SFT, 5-Br Rep, Pre-FGS)"
+  - name: A1_fullres_444
+    group: a_420_domain
+    description: "Full-Res 4:4:4 Backbone (Bilinear-Upsampled Chroma, C=48)"
+  - name: B1_no_syntax
+    group: b_syntax_manifold
+    description: "w/o Syntax Branch (Pure Image Restoration Baseline)"
+  - name: B2_scalar_qp_stem
+    group: b_syntax_manifold
+    description: "Scalar Frame-QP Map Concatenated at Stem Input (7-ch Stem)"
+  - name: B3_logq_only_sft
+    group: b_syntax_manifold
+    description: "LUT_logQ Only (1-ch Syntax SFT, No EOB/SDP/CCSO/LR)"
+  - name: B4_raw_sdp_enum
+    group: b_syntax_manifold
+    description: "Replace Physical-Footprint I_SDP with Raw Enum (bsize^Y != bsize^C)"
+    use_raw_sdp_ablation: true
+  - name: B5_mask_upstream
+    group: b_syntax_manifold
+    description: "Mask Out Upstream Filter Priors (dbf, cdef, I_CCSO, RU_Type)"
+    mask_upstream_filters: true
+  - name: C1_single_branch
+    group: c_backbone_ops
+    description: "Single-Branch 3x3 DWConv Training (w/o 5-Branch RepConv)"
+  - name: C2_gelu_isomac
+    group: c_backbone_ops
+    description: "Replace SimpleGate with GELU (C -> 1.5C -> C, FP32/LUT)"
+  - name: C3_no_dyadic_scale
+    group: c_backbone_ops
+    description: "w/o Frame-Level Dyadic Residual Scaling (omega_t = 1, eta_t = 1)"
+    disable_dyadic_scale: true
+  - name: D1_post_fgs
+    group: d_fgs_hook
+    description: "Post-FGS Placement (§7.20 -> §7.21.7 FGS -> PPF) vs. Pre-FGS"
+    post_fgs: true

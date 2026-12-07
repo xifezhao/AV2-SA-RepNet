@@ -1,0 +1,76 @@
+{
+  "per_sequence_ra": {
+    "A1/crowd_run_3840x2160": {
+      "mse_vmaf": -1.66,
+      "perc_vmaf": -1.81,
+      "perc_vmaf_neg": -1.47
+    },
+    "A2/old_town_cross_1920x1080": {
+      "mse_vmaf": -2.21,
+      "perc_vmaf": -2.63,
+      "perc_vmaf_neg": -2.16
+    },
+    "A2/pedestrian_area_1920x1080": {
+      "mse_vmaf": -1.1,
+      "perc_vmaf": -1.16,
+      "perc_vmaf_neg": -0.82
+    },
+    "A3/FourPeople_1280x720": {
+      "mse_vmaf": 1.78,
+      "perc_vmaf": 0.0,
+      "perc_vmaf_neg": 0.0
+    },
+    "A3/Johnny_1280x720": {
+      "mse_vmaf": 1.33,
+      "perc_vmaf": 0.35,
+      "perc_vmaf_neg": 0.14
+    },
+    "A3/KristenAndSara_1280x720": {
+      "mse_vmaf": 2.25,
+      "perc_vmaf": 0.02,
+      "perc_vmaf_neg": 0.01
+    },
+    "A4/FourPeople_640x360": {
+      "mse_vmaf": 3.16,
+      "perc_vmaf": 0.0,
+      "perc_vmaf_neg": 0.0
+    },
+    "A4/Johnny_640x360": {
+      "mse_vmaf": 2.47,
+      "perc_vmaf": 0.01,
+      "perc_vmaf_neg": 0.01
+    },
+    "A5/KristenAndSara_480x270": {
+      "mse_vmaf": 3.79,
+      "perc_vmaf": 0.0,
+      "perc_vmaf_neg": 0.0
+    },
+    "B1/SynthAnim_1920x1080": {
+      "mse_vmaf": 0.0,
+      "perc_vmaf": 0.0,
+      "perc_vmaf_neg": 0.0
+    }
+  },
+  "summary_ra": {
+    "A1": {
+      "perc_vmaf": -1.81,
+      "perc_vmaf_neg": -1.47
+    },
+    "A2": {
+      "perc_vmaf": -1.9,
+      "perc_vmaf_neg": -1.49
+    },
+    "A3-A5": {
+      "perc_vmaf": 0.06,
+      "perc_vmaf_neg": 0.03
+    },
+    "B1": {
+      "perc_vmaf": 0.0,
+      "perc_vmaf_neg": 0.0
+    },
+    "Overall_10seq": {
+      "perc_vmaf": -0.52,
+      "perc_vmaf_neg": -0.43
+    }
+  }
+}

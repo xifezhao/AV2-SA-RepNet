@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "AV2-SA-RepNet: Syntax-Aware Re-Parameterized Neural Post-Filtering for AV2"
+message: "If you use this software or the pretrained .av2rep weights, please cite this work."
+type: software
+authors:
+  - family-names: He
+    given-names: Guoliang
+repository-code: "https://github.com/xifezhao/AV2-SA-RepNet"
+license: MIT
+keywords:
+  - AV2 video coding
+  - neural post-processing filter
+  - fixed-point quantization
+  - bit-exact inference
+  - structural re-parameterization
+  - hardware-friendly video restoration
+version: "1.0.0"
+date-released: "2026-12-07"

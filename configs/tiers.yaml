@@ -1,0 +1,38 @@
+# Official Spatial Complexity Tiers (Table IV, tau=0, W_SB=256, C_s=16)
+tiers:
+  Tier-Micro-S:
+    C: 24
+    N: 4
+    C_s: 16
+    expected_params: 17173
+    expected_nominal_macs_px: 3012.00
+    expected_r_halo: 14
+    expected_inline_sram_bytes: 77216
+    expected_decoupled_sram_bytes: 84032
+  Tier-UL-S:
+    C: 32
+    N: 4
+    C_s: 16
+    expected_params: 24381
+    expected_nominal_macs_px: 4688.00
+    expected_r_halo: 14
+    expected_inline_sram_bytes: 99936
+    expected_decoupled_sram_bytes: 106752
+  Tier-BAL-S:
+    C: 48
+    N: 7
+    C_s: 16
+    expected_params: 67645
+    expected_nominal_macs_px: 14844.00
+    expected_r_halo: 20
+    expected_inline_sram_bytes: 236816
+    expected_decoupled_sram_bytes: 243920
+  Tier-HQ-S:
+    C: 64
+    N: 6
+    C_s: 16
+    expected_params: 96989
+    expected_nominal_macs_px: 21840.00
+    expected_r_halo: 18
+    expected_inline_sram_bytes: 270992
+    expected_decoupled_sram_bytes: 278000

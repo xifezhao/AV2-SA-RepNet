@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+
+# C++ / CMake
+cpp_engine/build/
+*.o
+*.so
+*.dylib
+
+# Large media & raw bitstreams
+*.yuv
+*.y4m
+*.obu
+*.ivf
+*.mp4
+*.tar.gz
+*.zip
+*.pt
+*.pth
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

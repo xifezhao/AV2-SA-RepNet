@@ -1,0 +1,7 @@
+{
+  "max_l1_int": 9328.0,
+  "worst_layer": "tail",
+  "algebraic_acc_bound": 574619648.0,
+  "algebraic_acc_log2": 29.098032082960525,
+  "int32_headroom_bits": 1.901967916367667
+}

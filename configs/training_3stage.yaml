@@ -1,0 +1,43 @@
+# Three-Stage Training Protocol (Section IV-E, Eqs. 42-44)
+seed: 20260501
+bit_depth: 10
+batch_size: 32
+patch_size_luma: 256  # 4x4 MI aligned -> 128x128 half-res, 64x64 quarter-res
+
+optimizer:
+  type: AdamW
+  betas: [0.9, 0.999]
+  weight_decay: 1.0e-4
+
+losses:
+  charbonnier_eps: 1.0e-3
+  yuv_weights: [0.6666666666666666, 0.1666666666666667, 0.1666666666666667]  # 2/3, 1/6, 1/6
+  lambda_grad: 0.05
+  alpha_perc: 0.02
+  gamma_qat: 0.10
+
+stages:
+  stage1:
+    start_iter: 1
+    end_iter: 120000
+    lr_start: 1.0e-3
+    lr_end: 1.0e-4
+    cpu0_mix_ratio: 0.0
+  stage2:
+    start_iter: 120001
+    end_iter: 170000
+    lr_start: 2.0e-4
+    lr_end: 2.0e-5
+    cpu0_mix_ratio: 0.15
+    early_stop_joint_psnr_vmafneg: true
+  stage3:
+    start_iter: 170001
+    end_iter: 200000
+    lr_start: 5.0e-5
+    lr_end: 1.0e-6
+    cpu0_mix_ratio: 0.15
+    fold_before_qat: true
+    p999_percentile: 99.9
+    l1_projection_fanin_threshold: 256
+    l1_bound_int: 32768  # 2^15
+    bias_bound_int: 268435456  # 2^28
