@@ -3,8 +3,11 @@ title: "AV2-SA-RepNet: Syntax-Aware Re-Parameterized Neural Post-Filtering for A
 message: "If you use this software or the pretrained .av2rep weights, please cite this work."
 type: software
 authors:
-  - family-names: He
-    given-names: Guoliang
+  - family-names: Zhao
+    given-names: Xiaofei
+    email: xifizhao@gmail.com
+    orcid: "https://orcid.org/0000-0003-0772-8240"
+    affiliation: "School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology; School of Automation and Electrical Engineering, Lanzhou Jiaotong University"
 repository-code: "https://github.com/xifezhao/AV2-SA-RepNet"
 license: MIT
 keywords:

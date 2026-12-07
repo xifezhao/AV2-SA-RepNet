@@ -8,7 +8,9 @@
 Official open-source implementation, pretrained bit-exact `.av2rep` quantized weights, and standalone zero-float C++17 / CUDA integer inference engines for:
 
 > **Syntax-Aware Re-Parameterized Neural Post-Filtering for AV2: Algorithm Design and Bit-Exact Implementation Considerations**  
-> Guoliang He
+> **Xiaofei Zhao**, *Member, IEEE* (Corresponding Author, ORCID: [0000-0003-0772-8240](https://orcid.org/0000-0003-0772-8240), `xifizhao@gmail.com`)  
+> School of Information Engineering, Lanzhou Petrochemical University of Vocational Technology, Lanzhou 730060, China  
+> School of Automation and Electrical Engineering, Lanzhou Jiaotong University, Lanzhou 730070, China
 
 ---
 
@@ -136,8 +138,8 @@ AV2-SA-RepNet/
 If you find this repository or our bit-exact fixed-point neural post-filtering framework helpful in your research, please cite:
 
 ```bibtex
-@article{he2026av2sarepnet,
-  author  = {Guoliang He},
+@article{zhao2026av2sarepnet,
+  author  = {Xiaofei Zhao},
   title   = {Syntax-Aware Re-Parameterized Neural Post-Filtering for {AV2}: Algorithm Design and Bit-Exact Implementation Considerations},
   journal = {IEEE Transactions on Circuits and Systems for Video Technology},
   year    = {2026},
